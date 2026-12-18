@@ -1,0 +1,5 @@
+# The experiment records SHA-256 over the original LF bytes.
+/config/sca/* text eol=lf
+/docs/sprint-01/*.json text eol=lf
+/scripts/*.py text eol=lf
+/tests/*.py text eol=lf

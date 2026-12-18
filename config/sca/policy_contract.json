@@ -1,0 +1,217 @@
+{
+  "contract_id": "SCA-POL-001",
+  "version": "1.0",
+  "status": "SIMULATED_ASSUMPTIONS_DEFINED_NOT_EVALUATED",
+  "owner": "Ivan Rufino",
+  "definition_date": "2026-10-29",
+  "timezone": "America/Sao_Paulo",
+  "source_comparison_experiment": "sca_v1_2_fixed_comparison_20261016",
+  "source_local_results_zip_sha256": "6ba1122302f602685f1eba95743b691c05c99b3877a730dc781abaf24500489b",
+  "governance": {
+    "authorized_scope": "Definition of simulated business assumptions requested by project owner",
+    "simulation_assumptions_authorized": true,
+    "corporate_business_approval": false,
+    "production_authorized": false,
+    "prior_validation_results_inspected": true,
+    "independent_preregistration_of_existing_validation": false,
+    "parameter_origin": "Explicit scenario design; not estimated recoveries, observed margins, regulatory thresholds, or market benchmarks",
+    "new_calibration_or_selection_run_executed": false,
+    "holdout_scored": false,
+    "historically_pristine_holdout": false,
+    "no_relaxation_after_holdout": true
+  },
+  "population": {
+    "unit": "application_id",
+    "eligible": "Historical approved synthetic applications; retrospectively exclude confirmed fraud; preserve v1.1 frozen temporal manifest and assumed label availability",
+    "scoring_target": "target_default_90d_modeling",
+    "original_target": "default_90d",
+    "positive_class": 1,
+    "target_meaning": "Synthetic default event within 90 days after assumed approval; not days-past-due greater than 90",
+    "approval_is_observed_origination": false,
+    "observed_maturity_status": "NOT_VERIFIABLE_IN_V1",
+    "includes_historical_rejections": false,
+    "retention_denominator": "All eligible historical approved applications in the same evaluation partition before the new policy",
+    "holdout_rows": 324,
+    "protected_or_audit_attributes_used_for_approval": false
+  },
+  "horizon": {
+    "probability_days": 90,
+    "contribution_days": 90,
+    "loss_attribution": "Economic loss associated with defaults occurring within the 90-day window, including hypothetical discounted future recovery",
+    "scope_exclusions": [
+      "Lifetime loan profitability",
+      "Cash-only collections during the first 90 days",
+      "Regulatory or accounting expected credit loss"
+    ]
+  },
+  "constraints": {
+    "minimum_retention_count": 0.8,
+    "minimum_retention_requested_amount": 0.8,
+    "required_count_rounding": "ceil(0.80*N)",
+    "requested_amount_minor_unit": 0.01,
+    "required_amount_rounding": "Use exact source cents. Require retained cents >= ceil(0.80 * all eligible cents), never round a shortfall down.",
+    "maximum_default_rate_count": 0.08,
+    "maximum_loss_rate_of_retained_ead_at_base_lgd": 0.048,
+    "maximum_default_exposure_share_of_retained_ead": 0.08,
+    "require_positive_base_contribution": true,
+    "minimum_incremental_contribution_fraction_of_all_eligible_ead": 0.01,
+    "minimum_gain_reference": "Retain all eligible historical approved applications in the same partition",
+    "require_expected_and_label_based_gain_targets": true,
+    "relax_risk_caps_to_force_retention": false,
+    "maximum_mean_calibrated_pd_among_retained": 0.08,
+    "maximum_expected_loss_rate_of_retained_ead_at_base_lgd": 0.048,
+    "enforce_raw_values_before_display_rounding": true
+  },
+  "economics": {
+    "ead_proxy": "requested_amount",
+    "currency": "Source monetary unit; no conversion assumed",
+    "base_lgd": 0.6,
+    "base_nondefault_net_margin_90d_fraction_of_ead": 0.06,
+    "margin_definition": "Aggregate hypothetical contribution of a contract without default within 90 days, after funding, operating costs, taxes and a capital charge, before credit loss",
+    "default_payoff_definition": "Negative LGD_PROXY times EAD_PROXY; economic loss net of hypothetical discounted recoveries and relevant default/recovery costs; no additional default-state revenue or cost modeled separately",
+    "reject_payoff": 0,
+    "incremental_model_operating_cost": "Not separately measured; minimum gain is a materiality hurdle, not proof it covers real implementation costs",
+    "predicted_contribution_formula": "sum(a_i * EAD_i * ((1-p_i)*m - p_i*LGD))",
+    "label_based_contribution_formula": "sum(a_i * EAD_i * ((1-y_i)*m - y_i*LGD))",
+    "expected_loss_formula": "sum(a_i * p_i * LGD * EAD_i)",
+    "label_based_loss_formula": "sum(a_i * y_i * LGD * EAD_i)",
+    "fn_cost_formula": "sum(a_i * y_i * LGD * EAD_i)",
+    "fp_cost_formula": "sum((1-a_i) * (1-y_i) * m * EAD_i)",
+    "incremental_contribution_formula": "U_policy - U_retain_all",
+    "fixed_denominator_gain_formula": "(U_policy - U_retain_all) / sum(EAD_all_eligible)",
+    "expected_comparison_rule": "For each candidate use the same calibrated p_i for policy and retain-all reference; compare different candidates with common label-based outcomes, not only their own expected gains",
+    "unconstrained_break_even_pd": 0.09090909090909091,
+    "unconstrained_break_even_is_selected_threshold": false,
+    "sensitivity_lgd": [
+      0.45,
+      0.6,
+      0.75,
+      1
+    ],
+    "sensitivity_margin_90d": [
+      0.03,
+      0.04,
+      0.06,
+      0.08
+    ],
+    "scenarios": [
+      {
+        "id": "favorable",
+        "lgd": 0.45,
+        "margin": 0.08,
+        "purpose": "Diagnostic upside; never rescues base failure"
+      },
+      {
+        "id": "base",
+        "lgd": 0.6,
+        "margin": 0.06,
+        "purpose": "Primary decision scenario"
+      },
+      {
+        "id": "adverse",
+        "lgd": 0.75,
+        "margin": 0.04,
+        "purpose": "Required robustness gate",
+        "require_nonnegative_label_based_contribution": true,
+        "require_nonnegative_label_based_gain_vs_retain_all": true
+      },
+      {
+        "id": "severe",
+        "lgd": 1,
+        "margin": 0.03,
+        "purpose": "Diagnostic reverse-stress boundary; report loss, no automatic base rejection solely on this scenario"
+      }
+    ],
+    "stress_scope": "Fixed approved set and fixed probabilities; economic severity/margin sensitivity only, not macroeconomic PD stress",
+    "sensitivity_design": "Full 4x4 LGD/margin grid for diagnostics, with four named scenarios; keep model and approved set fixed; never choose a scenario to rescue base failure.",
+    "error_costs_and_contribution_are_alternative_views_not_additive": true
+  },
+  "decision_design": {
+    "policy_family": "One global probability threshold applied uniformly to eligible rows; no per-group thresholds",
+    "approve_rule": "p_calibrated < threshold",
+    "equality_rule": "Reject all rows with p equal to threshold",
+    "ties": "Keep all equal scores on the same side. Move threshold only during development and recheck every gate; if no cut meets all gates declare infeasible.",
+    "missing_score_action": "Abstain and fail completeness gate; keep all eligible rows in the retention denominator",
+    "candidate_cutoffs": "0 plus nextafter(s,+infinity) for each distinct finite probability s in development; include approve-all endpoint",
+    "cutoff_candidates_use_outcomes": false,
+    "selection_uses_development_outcomes": true,
+    "after_freeze": "Apply the fixed threshold without quantile adjustment or risk override to meet a future retention target",
+    "threshold": null,
+    "champion": null
+  },
+  "statistical_protocol": {
+    "outcome_gain_primary_for_cross_model_selection": true,
+    "development_gain_uncertainty": {
+      "method": "Paired percentile bootstrap of per-application policy-minus-retain-all contribution",
+      "draws": 2000,
+      "seed": 42,
+      "interval_level": 0.95,
+      "denominator": "All eligible EAD in the same bootstrap resample",
+      "frozen_predictions_and_cutoff": true,
+      "refit_models": false,
+      "group_by_customer_if_repeated": true,
+      "positive_delta_lower_bound_for_provisional_evidence": true,
+      "selection_adjusted": false,
+      "interpretation": "Conditional exploratory evidence after selection, not independent confirmation or training uncertainty"
+    },
+    "confirmation": {
+      "after_model_calibration_threshold_and_contract_freeze": true,
+      "no_refit_or_threshold_selection": true,
+      "default_rate_upper_bound": "One-sided 95% Clopper-Pearson upper bound <= 0.08 among retained rows, conditional on independent Bernoulli applications",
+      "gain_interval": "Paired 95% interval lower bound > 0",
+      "repeat_customers_or_time_dependence": "Register grouped/block method before confirmation; do not interpret binomial bound as valid when independence fails",
+      "existing_holdout_independence_limit": true,
+      "strict_independent_confirmation_requires_new_uninspected_data": true
+    },
+    "calibration": {
+      "status": "PROTOCOL_AND_FIT_PENDING",
+      "planned_first_method": "sigmoid",
+      "fit_only_on": "Disjoint model-fit and calibration rows inside training/development folds respecting 90-day assumed label availability",
+      "validation_fit_allowed": false,
+      "holdout_fit_allowed": false,
+      "readiness_required_for_expected_economics": true,
+      "compare_native_and_calibrated_from_same_base_estimator": true,
+      "validation_is_development_not_final_confirmation": true,
+      "no_claim_that_calibration_improves_ranking": true
+    },
+    "stability": "Report the same policy procedure across temporal development folds; require nonnegative label-based gain in at least 2 of 3 folds; disclose every fold and do not optimize against the number of passing folds",
+    "practical_tie_fraction_of_all_eligible_ead": 0.0025,
+    "tie_rule": "If feasible LR is within 0.25 percentage point of the best label-based gain, or pairwise gain interval includes zero, prefer LR unless a prespecified non-economic gate disqualifies it."
+  },
+  "reproducibility": {
+    "canonical_python_for_next_study": "3.13.17",
+    "canonical_os_for_next_study": "User Windows environment, with full build/architecture/OS details to be captured before new fits",
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.17.0",
+      "joblib": "1.5.3",
+      "matplotlib": "3.10.8",
+      "xgboost-cpu": "3.2.0"
+    },
+    "seed": 42,
+    "model_worker_threads": 1,
+    "prior_xgboost_difference_status": "Unresolved; local and Linux reference runs must remain separate",
+    "xgboost_future_evidence_gate": "A preregistered repeat on unchanged inputs/code and canonical environment must produce decision-consistent scores before promotion; never select seed or run for favorable metrics",
+    "old_comparison_outputs_may_be_overwritten": false
+  },
+  "states": [
+    "ASSUMPTIONS_DEFINED",
+    "CALIBRATION_PENDING",
+    "POLICY_NOT_EVALUATED",
+    "NO_FEASIBLE_POLICY",
+    "ECONOMIC_EVIDENCE_INCONCLUSIVE",
+    "PROVISIONAL_SIMULATION_CANDIDATE",
+    "CONFIRMATION_PASSED_WITH_DISCLOSED_LIMITATIONS",
+    "CONFIRMATION_FAILED"
+  ],
+  "current_state": "POLICY_NOT_EVALUATED",
+  "change_control": "Any change to population, costs, limits, confidence rules or cutoff search after evaluation creates a new contract/experiment version with rationale; no retroactive mutation.",
+  "source_references": [
+    "https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/credit-risk/guidelines-loan-origination-and-monitoring",
+    "https://www.bis.org/committees/bcbs/basel-framework/standard/cre/35/inforce/2019-12-15/published/2019-12-15",
+    "https://www.federalreserve.gov/frrs/guidance/supervisory-guidance-on-model-risk-management.htm",
+    "https://scikit-learn.org/1.8/modules/calibration.html"
+  ]
+}

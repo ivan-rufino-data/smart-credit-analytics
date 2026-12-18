@@ -127,3 +127,19 @@ wandb/
 dashboards/exports/*
 !dashboards/exports/.gitkeep
 
+# Sprint 01: keep the frozen experiment packages in their original locations.
+# Version only selected configuration under config/sca and aggregate evidence.
+/comparison_v1_2/
+/modeling_v1_1/
+/policy_v1_0/
+/SCA_resultados_comparacao/
+/SCA_*.zip
+/notebooks/02_modeling_dataset.ipynb
+/dashboards/*.pbix
+*.joblib
+*.pkl
+*.pickle
+**/predictions_*.csv
+**/split_manifest.csv
+**/development_fold_manifest.csv
+

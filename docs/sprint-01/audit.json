@@ -1,0 +1,61 @@
+{
+  "architecture": "AMD64",
+  "config": "PASS",
+  "contract_files": 5,
+  "events": 9,
+  "experiment": "sca_v1_2_fixed_comparison_20261016",
+  "local_artifacts": "PASS",
+  "matches_local_versions": true,
+  "os": "Windows-11-10.0.26300-SP0",
+  "package_files": 43,
+  "reference_results": {
+    "cv_ids_per_model": 655,
+    "environment": {
+      "joblib": "1.5.3",
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "python": "3.12.14",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.17.0",
+      "xgboost-cpu": "3.2.0"
+    },
+    "holdout_scored": false,
+    "verified_files": 23,
+    "xgb_direct_float_mismatches": 2,
+    "xgb_events_in_70": 5,
+    "xgb_reconciled_scenarios": 5
+  },
+  "requested_amount_cents": 52015008,
+  "reserved_ids": 324,
+  "results": {
+    "cv_ids_per_model": 655,
+    "environment": {
+      "joblib": "1.5.3",
+      "matplotlib": "3.10.8",
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "python": "3.13.17",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.17.0",
+      "xgboost-cpu": "3.2.0"
+    },
+    "holdout_scored": false,
+    "verified_files": 23,
+    "xgb_direct_float_mismatches": 4,
+    "xgb_events_in_70": 6,
+    "xgb_reconciled_scenarios": 5
+  },
+  "runtime": {
+    "joblib": "1.5.3",
+    "matplotlib": "3.10.8",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "python": "3.13.17",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "xgboost-cpu": "3.2.0"
+  },
+  "validation_unique_ids": 88,
+  "xgb_80_decisions_changed": 2
+}

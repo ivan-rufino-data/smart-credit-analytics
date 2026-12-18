@@ -1,0 +1,152 @@
+{
+  "experiment_id": "sca_v1_2_fixed_comparison_20261016",
+  "scope": "FIXED_CONFIG_NATIVE_PROBABILITY_TECHNICAL_COMPARISON",
+  "registered_at_utc": "2026-10-16T12:45:20.300473+00:00",
+  "previous_validation_exposure": "LR validation results were inspected on 2026-10-14; validation remains development, not a new independent confirmation.",
+  "baseline_protocol_sha256": "dbc919f76a169a8bf99e85e5625609dd329de6e22b0e1987e74a132b41df05b7",
+  "source_sha256": "8bfa567e0d841a6db34bdaf77f39226e1529ce3fa8bf026a48d3b20ba8c878b3",
+  "input_sha256_lf": {
+    "development_fold_manifest.csv": "591d04305f2e2294f1b049dcf0a2cc1bcf6df867648fa8d8eba58c087c5df8a0",
+    "feature_catalog.csv": "11aa721d9fe1c424c276790364650bf0290bb8e89d2261d6c078aaab7da917ef",
+    "split_manifest.csv": "9b936acc0d6285024cb2afae67d9093616e398099b1c08aaf31f48a91498df1f",
+    "train.csv": "40ed23aab178f5939661ffc40948c9fdb1da757760b37e59ee97adea082beb5a",
+    "validation.csv": "c9912361c70101200f19173b93d4fea5a054c0347611ea574f3db44d599a1251"
+  },
+  "seed": 42,
+  "primary_ranking_metric": "average_precision",
+  "configuration_budget_per_model": 1,
+  "hyperparameter_search_runs": 0,
+  "preprocessing": "same imputation/scaling/one-hot rules as v1.1; fitted within each training fold",
+  "calibration": {
+    "mode": "native_diagnostic_only",
+    "fitted_calibrator": false,
+    "next_design": "Evaluate a separately preregistered temporal sigmoid calibration experiment, with disjoint model-fit and calibration rows, before policy selection. No calibrator is fitted on validation or holdout.",
+    "reason": "First fixed-configuration comparison; retain model and calibration effects separately. Current validation has 9 events."
+  },
+  "models": [
+    {
+      "name": "LogisticRegression",
+      "parameters": {
+        "C": 1.0,
+        "solver": "lbfgs",
+        "max_iter": 2000,
+        "class_weight": null,
+        "random_state": 42
+      }
+    },
+    {
+      "name": "RandomForest",
+      "parameters": {
+        "n_estimators": 300,
+        "max_depth": 6,
+        "min_samples_leaf": 10,
+        "max_features": "sqrt",
+        "class_weight": null,
+        "bootstrap": true,
+        "random_state": 42,
+        "n_jobs": 1
+      }
+    },
+    {
+      "name": "XGBoost",
+      "parameters": {
+        "n_estimators": 200,
+        "learning_rate": 0.03,
+        "max_depth": 2,
+        "min_child_weight": 5,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 5.0,
+        "reg_alpha": 0.0,
+        "scale_pos_weight": 1.0,
+        "objective": "binary:logistic",
+        "eval_metric": "logloss",
+        "tree_method": "hist",
+        "device": "cpu",
+        "random_state": 42,
+        "n_jobs": 1,
+        "verbosity": 0
+      }
+    }
+  ],
+  "diagnostic_threshold": 0.5,
+  "retention_scenarios": [
+    0.7,
+    0.8,
+    0.9,
+    0.95,
+    1.0
+  ],
+  "retention_rule": "k=floor(n*retention); approve p<threshold; threshold=p_sorted[k] for k<n; exclude all boundary ties; for k=n use approve-all endpoint. Target uses probabilities and n only, never outcomes.",
+  "scenarios_are_business_constraints": false,
+  "lgd_scenarios": [
+    0.45,
+    0.6,
+    1.0
+  ],
+  "ead_proxy": "requested_amount",
+  "net_margin_fraction_of_ead": null,
+  "minimum_retention": null,
+  "maximum_default_rate": null,
+  "minimum_practical_gain": null,
+  "business_champion": null,
+  "business_threshold": null,
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 42,
+    "method": "paired nonparametric row bootstrap on validation; skip single-class draws; fixed fitted models; no refitting; not time-blocked or selection-adjusted"
+  },
+  "calibration_bins": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.5,
+    1.0000000000000002
+  ],
+  "segment_reporting": {
+    "min_rows_for_rates": 30,
+    "min_positives_for_rates": 5,
+    "min_negatives_for_rates": 5,
+    "age_edges": [
+      0,
+      30,
+      45,
+      60,
+      200
+    ],
+    "income_edges": [
+      0,
+      3000,
+      6000,
+      10000,
+      1000000000
+    ],
+    "requested_amount_edges": [
+      0,
+      5000,
+      10000,
+      20000,
+      1000000000
+    ]
+  },
+  "performance_measurement": {
+    "prediction_repeats": 10,
+    "n_jobs": 1,
+    "scope": "local benchmark only, not production SLA"
+  },
+  "holdout_evaluation_enabled": false,
+  "observed_maturity_status": "NOT_VERIFIABLE_IN_V1",
+  "historically_pristine_holdout": false,
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0",
+    "joblib": "1.5.3",
+    "matplotlib": "3.10.8",
+    "xgboost-cpu": "3.2.0"
+  }
+}

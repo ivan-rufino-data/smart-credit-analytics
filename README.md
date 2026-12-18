@@ -1,14 +1,18 @@
 # Smart Credit Analytics
 
-End-to-end data platform for credit-risk analytics in a personal-loan fintech.
-The project combines data engineering, analytics, governance, and a dimensional
-model designed to support credit decisions, portfolio monitoring, fraud
-analysis, dashboards, and future machine-learning models.
+This project uses 8,000 synthetic personal-loan applications to study how
+a lender could limit default risk while preserving application volume and
+requested value. PostgreSQL supports portfolio reporting. A separate Python
+experiment compares logistic regression, random forest and XGBoost.
 
-> **Current stage:** the data foundation is implemented through the analytics
-> and validation layers. Dashboards, exploratory notebooks, predictive models,
-> and real-time scoring are planned for later phases and are not presented as
-> completed deliverables.
+**Sprint 01 · Credit policy feasibility.** The [D1 audit](docs/sprint-01/d1.md)
+checks the development data, model outputs and policy assumptions before
+evaluating any cutoffs. The local validation cohort has 88 eligible historical
+approvals and nine synthetic defaults. No model or threshold has been approved.
+
+[Selection framework v1.4](docs/08_model_selection_framework_v1_4.md) ·
+[Simulated policy](config/sca/policy_contract.json) ·
+[Sprint issues](https://github.com/ivan-rufino-data/smart-credit-analytics/issues?q=is%3Aissue%20label%3Asprint-01%20sort%3Acreated-asc)
 
 ## Business Problem
 
@@ -30,46 +34,39 @@ Build a governed and reproducible data foundation that:
 - documents data quality, lineage, and execution procedures;
 - prepares reliable inputs for Power BI and machine-learning phases.
 
-## Current Scope
+## Scope and limitations
 
-The current version includes:
+| Component | Current evidence |
+| --- | --- |
+| Data warehouse | PostgreSQL setup, initial load, staging, trusted star schema, analytics views and validation scripts |
+| Power BI | Local report with overview, credit, digital fraud and channel/geography pages. The binary remains local. |
+| Modeling | Local exploratory analysis and fixed comparison v1.2. This branch contains reviewed configuration, an audit script and aggregate evidence. |
+| Pending | Incremental SQL pipeline, policy evaluation, calibration, independent confirmation and deployment |
 
-- business requirements and solution architecture;
-- a synthetic fintech credit-risk dataset;
-- PostgreSQL schemas for governance, raw, trusted, and analytics layers;
-- DDL, bootstrap, incremental-load, analytics, and validation SQL scripts;
-- a dimensional model centered on credit applications;
-- data-quality controls and reconciliation queries;
-- data dictionary, lineage, and pipeline execution documentation.
-
-The following items are intentionally reserved for future phases:
-
-- exploratory data analysis in notebooks;
-- Power BI dashboards;
-- statistical and machine-learning models;
-- model explainability and monitoring;
-- orchestration and automated scheduling;
-- real-time credit-decision API.
+The target represents a simulated default within 90 days of assumed approval.
+The source does not track actual disbursement, payment history or days past due.
+The experiment excludes rejected applications and confirmed fraud. Its results
+describe only the eligible synthetic cohort. The 324 reserved applications remain
+unscored in v1.2. Earlier exploratory work included those records.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
     A["Synthetic CSV"] --> B["Raw layer"]
-    B --> C["Trusted layer"]
+    B --> S["Staging and rejection checks"]
+    S --> C["Trusted layer"]
     C --> D["Analytics layer"]
-    D --> E["Power BI - planned"]
-    C --> F["ML models - planned"]
+    D --> E["Power BI (local)"]
+    A --> T["Temporal dataset v1.1 (local)"]
+    T --> F["Fixed comparison v1.2"]
+    F --> G["Policy feasibility audit"]
 ```
 
-The pipeline follows a layered approach:
-
-1. **Raw:** preserves source data with ingestion metadata.
-2. **Trusted:** standardizes types, applies business rules, and rejects or
-   identifies invalid records.
-3. **Analytics:** exposes a dimensional model and business-ready metrics.
-4. **Governance:** records control information required for traceability,
-   execution, and data-quality monitoring.
+The raw layer preserves source records and ingestion metadata. Staging converts
+types, applies validation rules and separates rejected records. The trusted
+layer stores the fact and dimensions. Analytics exposes reporting views.
+Governance tables track batches and quality checks across the pipeline.
 
 Detailed diagrams are available in
 [Solution Architecture](docs/assets/solution_architecture.png) and
@@ -97,59 +94,20 @@ This design separates descriptive business context from measurable application
 events and supports analysis by customer profile, geography, acquisition
 channel, credit behavior, digital risk, and time.
 
-## Technologies
+## Reproduce the public checks
 
-### Implemented in the current phase
+With Python 3.11 or newer, run these commands from the repository root.
+Both checks use the standard library.
 
-- PostgreSQL
-- SQL
-- CSV
-- Git and GitHub
-- Markdown
-
-### Planned for later phases
-
-- Python
-- Jupyter Notebook
-- scikit-learn and XGBoost
-- Power BI
-- API and pipeline orchestration tools
-
-## Project Structure
-
-```text
-smart-credit-analytics/
-|-- dashboards/                    # Power BI files and exports - planned
-|-- data/
-|   `-- raw/
-|       `-- fintech_credit_risk_dataset.csv
-|-- docs/
-|   |-- assets/
-|   |   |-- solution_architecture.png
-|   |   `-- erd_star_schema.png
-|   |-- 01_business_requirements.md
-|   |-- 02_solution_architecture.md
-|   |-- 03_data_dictionary.md
-|   |-- 04_data_model.md
-|   |-- 05_data_quality.md
-|   |-- 06_data_lineage.md
-|   `-- 07_pipeline_execution.md
-|-- models/                        # Model code and configuration - planned
-|-- notebooks/                     # EDA and experiments - planned
-|-- sql/
-|   |-- 00_setup/
-|   |-- 01_ddl/
-|   |-- 02_bootstrap/
-|   |-- 03_incremental/
-|   |-- 04_analytics/
-|   `-- 05_validation/
-|-- src/                           # Reusable Python pipeline code - planned
-|-- .gitignore
-`-- README.md
+```bash
+python scripts/audit_sca_d1.py
+python -m unittest discover -s tests -v
 ```
 
-Empty planned directories can contain a `.gitkeep` file so that Git preserves
-the project structure before their implementation begins.
+Expect `config: PASS` and `local_artifacts: NOT_CHECKED` on a public clone.
+The [audit guide](docs/sprint-01/d1.md) explains how to verify the original
+local packages. The [dependency pins](config/sca/requirements.txt) describe
+the benchmark environment. These checks do not retrain the model.
 
 ## SQL Organization
 
@@ -158,72 +116,17 @@ the project structure before their implementation begins.
 | `00_setup` | Database, schemas, extensions, and initial configuration |
 | `01_ddl` | Tables, constraints, keys, and database objects |
 | `02_bootstrap` | Initial governance and reference-data setup |
-| `03_incremental` | Repeatable ingestion and transformation routines |
+| `03_incremental` | Reserved for future incremental routines |
 | `04_analytics` | Dimensional objects, analytical views, and business metrics |
 | `05_validation` | Layer validation, reconciliation, and quality checks |
 
-Files inside each directory must be executed in ascending numeric order.
-Rebuild or destructive scripts must not be part of the standard incremental
-run. The authoritative runbook is
-[Pipeline Execution](docs/07_pipeline_execution.md).
+## PostgreSQL bootstrap
 
-## How to Run
-
-### Prerequisites
-
-- PostgreSQL installed and running;
-- a SQL client such as `psql` or pgAdmin;
-- access to the local project directory;
-- permission to create the project database and schemas.
-
-### Execution
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/rufinoivan012-a11y/smart-credit-analytics.git
-   cd smart-credit-analytics
-   ```
-
-2. Review the source-file path and database settings described in
-   `docs/07_pipeline_execution.md`.
-
-3. Execute the SQL directories in this order:
-
-   ```text
-   sql/00_setup
-            00_create_database
-            01_create_schemas
-            02_create_extensions
-            03_create_governance
-   sql/01_ddl
-            04_create_raw_tables
-            05_create_staging_functions
-            06_create_staging_table
-            07_crate_trusted_table
-   sql/02_bootstrap
-            08_start_initial_batch
-            09_load_raw_initial
-            10_load_staging_full_refresh
-            12_load_dim_date
-            13_load_dimensions_initial
-            14_load_fact_initial
-            16_complete_initial_batch
-   sql/03_incremental
-   sql/04_analytics
-            17_crate_analytics_marts
-   sql/05_validation
-            11_validate_staging
-            15_validate_trusted
-            18_validate_analytics
-   ```
-
-4. Confirm that every validation query returns the expected result before
-   considering the load successful.
-
-The exact script-by-script order, prerequisites, expected outputs, and recovery
-steps are documented in
-[Pipeline Execution](docs/07_pipeline_execution.md).
+Create a clean PostgreSQL database using the [execution guide](docs/07_pipeline_execution.md).
+Review the server-side CSV path and file access before loading the synthetic source.
+Run scripts in global numeric order, from 00 to 18. Run validation scripts 11,
+15 and 18 before advancing beyond their respective layers. The incremental
+sequence in the guide is planned work.
 
 ## Data Quality and Governance
 
@@ -263,11 +166,12 @@ it must be removed from version control immediately.
 - [x] Implement ingestion and transformation SQL
 - [x] Validate trusted and analytics layers
 - [x] Document quality rules, lineage, and pipeline execution
-- [ ] Develop exploratory analysis notebooks
-- [ ] Build the Power BI executive and risk dashboards
-- [ ] Train baseline and challenger credit-risk models
+- [x] Prepare the local exploratory notebook and Power BI report
+- [x] Compare three models locally on the same temporal split
+- [ ] Evaluate simulated policy constraints and document a decision
+- [ ] Implement incremental ingestion and reconciliation
 - [ ] Add explainability, fairness, and model-monitoring controls
-- [ ] Implement orchestration and automated tests
+- [ ] Automate the pipeline and run integration tests
 - [ ] Expose a controlled real-time scoring API
 
 ## Documentation
@@ -287,4 +191,4 @@ it must be removed from version control immediately.
 **Ivan Rufino**
 
 - [LinkedIn](https://www.linkedin.com/in/ivan-rufino-data)
-- [GitHub](https://github.com/rufinoivan012-a11y)
+- [GitHub](https://github.com/ivan-rufino-data)
