@@ -12,6 +12,7 @@ approvals and nine synthetic defaults. No model or threshold has been approved.
 
 [Selection framework v1.4](docs/08_model_selection_framework_v1_4.md) ·
 [Simulated policy](config/sca/policy_contract.json) ·
+[D2 retention and risk tests](docs/sprint-01/d2.md) ·
 [Sprint issues](https://github.com/ivan-rufino-data/smart-credit-analytics/issues?q=is%3Aissue%20label%3Asprint-01%20sort%3Acreated-asc)
 
 ## Business Problem
