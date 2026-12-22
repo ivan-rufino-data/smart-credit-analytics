@@ -1,0 +1,4 @@
+modelo,cortes,falha_retencao_quantidade,falha_retencao_valor,falha_sem_retidas,falha_taxa_default,falha_exposicao_default,excluidos_por_volume,passam_volume,apos_volume_so_taxa,apos_volume_so_exposicao,apos_volume_ambos,passam_volume_e_risco
+LogisticRegression,89,71,78,1,40,44,78,11,1,0,10,0
+RandomForest,89,71,74,1,16,36,74,15,0,0,15,0
+XGBoost,89,71,73,1,25,25,73,16,0,1,15,0

@@ -1,0 +1,24 @@
+{
+  "codigo_sha256": {
+    "scripts/audit_sca_d1.py": "68a8a365a96d5e6038ad9604511efaf345067a79a890b0e598218a8bdc9fec18",
+    "scripts/avaliar_cortes_d3.py": "483819a48de68020db35a1d1a8affea25bf09ce2993e99dca8459205f47fc979",
+    "src/politica_credito.py": "12ded61317bfc4e92c764ecf04bf957cce62111c59919a6523f7cd6880fe58be"
+  },
+  "contrato": "SCA-POL-001 v1.0",
+  "contrato_sha256": "52775a2736bfdbb411c8ce675967f3a42482250a3197762e406574e0bf1b8233",
+  "entrada": "comparison_v1_2/results/predictions_validation.csv",
+  "entrada_sha256": "cc2035ea53bd9d19db090e98dba7e23bed3e0985b48a63d73c437f7550b089cc",
+  "experimento": "sca_v1_2_fixed_comparison_20261016",
+  "holdout_lido": false,
+  "pares": 267,
+  "passam_volume": 42,
+  "passam_volume_e_risco": 0,
+  "precisao": "XGBoost float32, LR e RF float64, nextafter em float64",
+  "regra": "score < corte",
+  "saidas_sha256": {
+    "d3_cortes.csv": "d3ea58751a0503ba28280cbe8976a9dc891299a9f7489cbae2f70b880f1c2c36",
+    "d3_exclusoes.csv": "b5ae987278a660bd1515de97769499b338afbaf084641c7c75c36ec971ab260c"
+  },
+  "score": "nativo_nao_calibrado",
+  "versao": "SCA-S01-D3-v1"
+}
