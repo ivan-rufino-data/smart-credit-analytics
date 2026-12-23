@@ -1,0 +1,7 @@
+modelo,cenario,cortes,passam_economia_cenario,passam_volume,volume_e_contribuicao,volume_e_ganho,volume_e_perda,volume_e_economia_cenario,volume_risco_e_economia_cenario
+LogisticRegression,base,89,44,11,4,4,1,1,0
+LogisticRegression,adverso,89,40,11,0,5,,0,0
+RandomForest,base,89,52,15,0,0,0,0,0
+RandomForest,adverso,89,16,15,0,4,,0,0
+XGBoost,base,89,63,16,0,0,0,0,0
+XGBoost,adverso,89,38,16,0,10,,0,0

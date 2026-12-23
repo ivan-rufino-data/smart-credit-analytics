@@ -1,0 +1,28 @@
+{
+  "calculos_conciliados": 534,
+  "cenarios": [
+    "base",
+    "adverso"
+  ],
+  "codigo_sha256": {
+    "scripts/audit_sca_d1.py": "68a8a365a96d5e6038ad9604511efaf345067a79a890b0e598218a8bdc9fec18",
+    "scripts/avaliar_economia_d4.py": "5a163640a2ddf84f10fe4737b634b722a4ba88c6342316769ce71a3b6a284dd6",
+    "src/economia_credito.py": "a5b77f81dbe98884f672047c56fd70a699dc3fa80de892231a97f9d29cec0261"
+  },
+  "commit_d3": "99f4cbd93f5e758b03b2898e5732df9990ecbaff",
+  "contrato": "SCA-POL-001 v1.0",
+  "contrato_sha256": "52775a2736bfdbb411c8ce675967f3a42482250a3197762e406574e0bf1b8233",
+  "cortes": 267,
+  "cortes_sha256": "d3ea58751a0503ba28280cbe8976a9dc891299a9f7489cbae2f70b880f1c2c36",
+  "exposicao": "requested_amount",
+  "holdout_lido": false,
+  "manifesto_d3_sha256": "0cefe34cd13755b18a36bee3d3cd23d8ea6465d499f3cc904cc2e1b9e288ab4f",
+  "metodo": "rotulos_sinteticos_90d",
+  "referencias_com_ganho_zero": 6,
+  "resultados_esperados": "PENDENTES_PD_CALIBRADA",
+  "saidas_sha256": {
+    "d4_cenarios.csv": "54c1959fa93b16d2e56c976528ea838ec0215bcda92db82d7d290b536baa6027",
+    "d4_resumo.csv": "2881e06615fc2e07a6e0daca9000edf5e3949a7b4c5d7200b84d936972c3df35"
+  },
+  "versao": "SCA-S01-D4-v1"
+}

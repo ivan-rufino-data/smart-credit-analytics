@@ -9,13 +9,15 @@ experiment compares logistic regression, random forest and XGBoost.
 checks the development data, model outputs and policy assumptions before
 evaluating any cutoffs. The local validation cohort has 88 eligible historical
 approvals and nine synthetic defaults. Of 267 model–cutoff pairs, 42 met both
-retention floors. All 42 exceeded at least one historical risk cap. No model
-or threshold has been approved.
+retention floors. All 42 exceeded at least one historical risk cap. Only one
+of the 42 met the base economic criteria. All 42 produced negative simulated
+contribution under adverse assumptions. No model or threshold has been approved.
 
 [Selection framework v1.4](docs/08_model_selection_framework_v1_4.md) ·
 [Simulated policy](config/sca/policy_contract.json) ·
 [D2 retention and risk tests](docs/sprint-01/d2.md) ·
 [D3 cutoff results](docs/sprint-01/d3.md) ·
+[D4 economics and worked example](docs/sprint-01/d4.md) ·
 [Sprint issues](https://github.com/ivan-rufino-data/smart-credit-analytics/issues?q=is%3Aissue%20label%3Asprint-01%20sort%3Acreated-asc)
 
 ## Business Problem
@@ -45,7 +47,7 @@ Build a governed and reproducible data foundation that:
 | Data warehouse | PostgreSQL setup, initial load, staging, trusted star schema, analytics views and validation scripts |
 | Power BI | Local report with overview, credit, digital fraud and channel/geography pages. The binary remains local. |
 | Modeling | Local exploratory analysis and fixed comparison v1.2. This branch contains reviewed configuration, an audit script and aggregate evidence. |
-| Pending | Incremental SQL pipeline, economic evaluation, calibration, independent confirmation and deployment |
+| Pending | Incremental SQL pipeline, calibration, expected economics using calibrated probabilities, independent confirmation and deployment |
 
 The target represents a simulated default within 90 days of assumed approval.
 The source does not track actual disbursement, payment history or days past due.
