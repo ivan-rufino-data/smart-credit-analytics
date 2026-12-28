@@ -1,0 +1,62 @@
+{
+  "campeao": null,
+  "cenarios_conciliados": 534,
+  "contrato": "SCA-POL-001 v1.0",
+  "corte_selecionado": null,
+  "escopo": "validacao_local_v1.2_rankings_nativos",
+  "estado": "NO_FEASIBLE_POLICY",
+  "experimento": "sca_v1_2_fixed_comparison_20261016",
+  "holdout_lido": false,
+  "manifesto_d4_sha256": "0b8be3460e5ec238dc9799b78b5862cc17aab82c27870081664948f52160151c",
+  "modelos": {
+    "LogisticRegression": {
+      "apos_volume_falha_so_exposicao": 0,
+      "apos_volume_falha_so_taxa": 1,
+      "apos_volume_falham_ambos": 10,
+      "cortes": 89,
+      "excluidos_volume": 78,
+      "passam_volume": 11,
+      "sobreviventes": 0,
+      "volume_e_economia_adversa": 0,
+      "volume_e_economia_base": 1,
+      "volume_e_risco": 0
+    },
+    "RandomForest": {
+      "apos_volume_falha_so_exposicao": 0,
+      "apos_volume_falha_so_taxa": 0,
+      "apos_volume_falham_ambos": 15,
+      "cortes": 89,
+      "excluidos_volume": 74,
+      "passam_volume": 15,
+      "sobreviventes": 0,
+      "volume_e_economia_adversa": 0,
+      "volume_e_economia_base": 0,
+      "volume_e_risco": 0
+    },
+    "XGBoost": {
+      "apos_volume_falha_so_exposicao": 1,
+      "apos_volume_falha_so_taxa": 0,
+      "apos_volume_falham_ambos": 15,
+      "cortes": 89,
+      "excluidos_volume": 73,
+      "passam_volume": 16,
+      "sobreviventes": 0,
+      "volume_e_economia_adversa": 0,
+      "volume_e_economia_base": 0,
+      "volume_e_risco": 0
+    }
+  },
+  "producao_autorizada": false,
+  "totais": {
+    "apos_volume_falha_so_exposicao": 1,
+    "apos_volume_falha_so_taxa": 1,
+    "apos_volume_falham_ambos": 40,
+    "cortes": 267,
+    "excluidos_volume": 225,
+    "passam_volume": 42,
+    "sobreviventes": 0,
+    "volume_e_economia_adversa": 0,
+    "volume_e_economia_base": 1,
+    "volume_e_risco": 0
+  }
+}

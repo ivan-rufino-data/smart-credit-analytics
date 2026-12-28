@@ -5,19 +5,23 @@ a lender could limit default risk while preserving application volume and
 requested value. PostgreSQL supports portfolio reporting. A separate Python
 experiment compares logistic regression, random forest and XGBoost.
 
-**Sprint 01 · Credit policy feasibility.** The [D1 audit](docs/sprint-01/d1.md)
-checks the development data, model outputs and policy assumptions before
-evaluating any cutoffs. The local validation cohort has 88 eligible historical
-approvals and nine synthetic defaults. Of 267 model–cutoff pairs, 42 met both
-retention floors. All 42 exceeded at least one historical risk cap. Only one
-of the 42 met the base economic criteria. All 42 produced negative simulated
-contribution under adverse assumptions. No model or threshold has been approved.
+**Sprint 01 · [Credit policy decision](docs/sprint-01/d5.md) · `NO_FEASIBLE_POLICY`**
+
+Of 267 model–cutoff pairs, 42 preserved both application count and requested
+value. All 42 breached at least one risk cap and produced negative simulated
+contribution under adverse assumptions. The lowest share of retained value in
+default was 7.91% among those 42, above the adverse break-even point of 5.06%.
+This finding applies to three fixed rankings on 88 synthetic validation
+applications with nine default events. No model or cutoff has been approved.
 
 [Selection framework v1.4](docs/08_model_selection_framework_v1_4.md) ·
 [Simulated policy](config/sca/policy_contract.json) ·
+[D1 audit](docs/sprint-01/d1.md) ·
 [D2 retention and risk tests](docs/sprint-01/d2.md) ·
 [D3 cutoff results](docs/sprint-01/d3.md) ·
 [D4 economics and worked example](docs/sprint-01/d4.md) ·
+[D5 technical review](docs/sprint-01/d5_revisao.md) ·
+[Retrospective](docs/sprint-01/d5_retrospectiva.md) ·
 [Sprint issues](https://github.com/ivan-rufino-data/smart-credit-analytics/issues?q=is%3Aissue%20label%3Asprint-01%20sort%3Acreated-asc)
 
 ## Business Problem
@@ -103,17 +107,20 @@ channel, credit behavior, digital risk, and time.
 ## Reproduce the public checks
 
 With Python 3.11 or newer, run these commands from the repository root.
-Both checks use the standard library.
+All checks use the standard library.
 
 ```bash
 python scripts/audit_sca_d1.py
 python -m unittest discover -s tests -v
+python -I -B scripts/verificar_viabilidade_d5.py --check
 ```
 
 Expect `config: PASS` and `local_artifacts: NOT_CHECKED` on a public clone.
 The [audit guide](docs/sprint-01/d1.md) explains how to verify the original
 local packages. The [dependency pins](config/sca/requirements.txt) describe
-the benchmark environment. These checks do not retrain the model.
+the benchmark environment. D5 recalculates the scenario tables from the
+published aggregates and checks the [decision record](docs/sprint-01/d5_decisao.json).
+These checks do not retrain a model or score the reserved data.
 
 ## SQL Organization
 
